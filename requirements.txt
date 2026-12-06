@@ -1,0 +1,8 @@
+groq
+chromadb
+langchain-google-genai
+langchain-text-splitters
+python-telegram-bot
+pypdf
+tzdata
+aiohttp

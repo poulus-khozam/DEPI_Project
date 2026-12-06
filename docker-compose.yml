@@ -1,0 +1,18 @@
+services:
+  arabic-rag-app:
+    build: .
+    container_name: arabic_rag_container
+    volumes:
+      # حفظ قاعدة البيانات على السيرفر حتى لا تضيع عند إعادة التشغيل
+      - ./chroma_data:/app/chroma_db
+      # حفظ بيانات الورديات (shifts.db – قاعدة SQLite للورديات)
+      - ./generated:/app/generated
+      # ربط الكود مباشرة (أي تعديل يحتاج فقط docker compose restart)
+      - ./main.py:/app/main.py
+      - ./app:/app/app
+    ports:
+      # واجهة الـ OTP: متاحة للجهاز نفسه فقط. يصل إليها موقع الشركة عبر وكيل HTTPS (nginx/Caddy)
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
