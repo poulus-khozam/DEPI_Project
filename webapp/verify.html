@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من الهوية</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #f5f7fb;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --primary-color: #0088cc;
+            --border-color: #dcdde1;
+            --bad-color: #c0392b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--tg-theme-bg-color, var(--bg-color));
+            color: var(--tg-theme-text-color, var(--text-color));
+            padding: 10px;
+            margin: 0;
+            direction: rtl;
+        }
+        .container { max-width: 500px; margin: 0 auto; }
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            color: var(--tg-theme-button-color, var(--primary-color));
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, var(--card-bg));
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .field { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 15px; }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--tg-theme-bg-color, #fff);
+            color: var(--tg-theme-text-color, #222);
+            font-size: 16px;
+        }
+        input.invalid { border-color: var(--bad-color); }
+        .hint { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+        .error { font-size: 13px; color: var(--bad-color); margin-top: 4px; min-height: 1em; }
+        .left { text-align: center; font-size: 13px; margin-bottom: 12px; opacity: 0.85; }
+        button.submit-btn {
+            width: 100%;
+            background: var(--tg-theme-button-color, var(--primary-color));
+            color: var(--tg-theme-button-text-color, #fff);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🪪 التحقق من الهوية</h2>
+        <div class="card">
+            <div class="left" id="left"></div>
+            <form id="form" novalidate autocomplete="off">
+                <div class="field">
+                    <label for="empno">رقم العامل</label>
+                    <input id="empno" type="text" inputmode="numeric" maxlength="5" autocomplete="off">
+                    <div class="hint">4 أو 5 أرقام</div>
+                    <div class="error" id="empno-err"></div>
+                </div>
+                <div class="field">
+                    <label for="name">الاسم كما هو في الملف</label>
+                    <input id="name" type="text" autocomplete="off">
+                    <div class="error" id="name-err"></div>
+                </div>
+                <div class="field">
+                    <label for="nid">الرقم القومي</label>
+                    <input id="nid" type="text" inputmode="numeric" maxlength="14" autocomplete="off">
+                    <div class="hint">14 رقماً</div>
+                    <div class="error" id="nid-err"></div>
+                </div>
+                <button type="submit" class="submit-btn" id="submit" disabled>تحقق</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        const AR = "٠١٢٣٤٥٦٧٨٩", FA = "۰۱۲۳۴۵۶۷۸۹";
+        const toAscii = (s) => s.replace(/[٠-٩۰-۹]/g, (c) => {
+            const i = AR.indexOf(c);
+            return String(i >= 0 ? i : FA.indexOf(c));
+        });
+
+        const f = {
+            empno: document.getElementById("empno"),
+            name: document.getElementById("name"),
+            nid: document.getElementById("nid"),
+        };
+        const errs = {
+            empno: document.getElementById("empno-err"),
+            name: document.getElementById("name-err"),
+            nid: document.getElementById("nid-err"),
+        };
+        const submit = document.getElementById("submit");
+
+        const left = parseInt(new URLSearchParams(location.search).get("left"), 10);
+        if (left > 0) {
+            document.getElementById("left").textContent =
+                "المحاولات الخاطئة المتبقية اليوم: " + left + " من 3";
+        }
+
+        // Digits only for the two numeric fields; Arabic digits are converted.
+        for (const key of ["empno", "nid"]) {
+            f[key].addEventListener("input", () => {
+                f[key].value = toAscii(f[key].value).replace(/\D/g, "");
+            });
+        }
+
+        const touched = {};
+        const checks = {
+            empno: (v) => (/^\d{4,5}$/.test(v) ? "" : "رقم العامل يجب أن يكون 4 أو 5 أرقام"),
+            name: (v) => (v.trim().length >= 3 ? "" : "اكتب الاسم كما هو في الملف"),
+            nid: (v) => (/^\d{14}$/.test(v) ? "" : "الرقم القومي يجب أن يكون 14 رقماً"),
+        };
+
+        function validate() {
+            let ok = true;
+            for (const key of Object.keys(checks)) {
+                const msg = checks[key](f[key].value);
+                if (msg) ok = false;
+                const show = touched[key] && msg;
+                errs[key].textContent = show ? msg : "";
+                f[key].classList.toggle("invalid", !!show);
+            }
+            submit.disabled = !ok;
+            return ok;
+        }
+
+        for (const key of Object.keys(f)) {
+            f[key].addEventListener("input", () => { touched[key] = true; validate(); });
+            f[key].addEventListener("blur", () => { touched[key] = true; validate(); });
+        }
+
+        document.getElementById("form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            Object.keys(f).forEach((k) => (touched[k] = true));
+            if (!validate()) return;
+            submit.disabled = true;
+            // The bot checks everything again and counts the wrong attempts.
+            tg.sendData(JSON.stringify({
+                form: "verify",
+                empno: f.empno.value,
+                name: f.name.value.trim(),
+                nid: f.nid.value,
+            }));
+        });
+    </script>
+</body>
+</html>
