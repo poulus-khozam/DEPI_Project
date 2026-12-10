@@ -1,8 +1,8 @@
 # DEPI_Project
-Team III Project 
+Team C Project 
 
-|Name | email | mobile |
-|---|---|
+| Name | email | mobile |
+| --- | --- | --- |
 | Poulus khozam | poulus.khozam@gmail.com | 01287478227 |
 | Mennato Allah Farag | mennatoallah.abdelsalam@gmail.com | 01150760091 |
 | Moaaz Abdalsayed | moaazmohamed650@gmail.com | 01123623780 |
