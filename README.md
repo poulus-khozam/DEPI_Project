@@ -1,14 +1,14 @@
 # DEPI_Project
 Team III Project 
 
-|Name | email |
+|Name | email | mobile |
 |---|---|
-| poulus khozam | poulus.khozam@gmail.com |
-|   |   |
-|   |   |
-|   |   |
-|   |   |
-|   |   |
+| Poulus khozam | poulus.khozam@gmail.com | 01287478227 |
+| Mennato Allah Farag | mennatoallah.abdelsalam@gmail.com | 01150760091 |
+| Moaaz Abdalsayed | moaazmohamed650@gmail.com | 01123623780 |
+| Mohamed Bahgat | lenx662@gmail.com | 01113464298 |
+| Mohamed AbdelAty | dr.mohamed.abdelaty85@gmail.com | 01280970548 |
+| Mostafa Ahmed | most1bo5a9@gmail.com | 01226892715 | 
  
 
 # بوت الطوارئ العربي (Arabic RAG Bot)
