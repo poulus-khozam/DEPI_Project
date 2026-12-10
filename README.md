@@ -3,12 +3,12 @@ Team C Project
 
 | Name | email | mobile |
 | --- | --- | --- |
-| Poulus khozam | poulus.khozam@gmail.com | 01287478227 |
-| Mennato Allah Farag | mennatoallah.abdelsalam@gmail.com | 01150760091 |
-| Moaaz Abdalsayed | moaazmohamed650@gmail.com | 01123623780 |
-| Mohamed Abd Allah Abd elAzeam | lenx662@gmail.com | 01113464298 |
+| Poulus Faiz Attia khozam | poulus.khozam@gmail.com | 01287478227 |
+|  Mennato Allah Ahmed Abdel Salam Farag| mennatoallah.abdelsalam@gmail.com | 01150760091 |
+| Moaaz mohamed sorour | moaazmohamed650@gmail.com | 01123623780 |
+| Mohamed Abdallah Abdelazem | lenx662@gmail.com | 01113464298 |
+| Mostafa Hussein Mahmoud Ahmed | most1bo5a9@gmail.com | 01001518445 | 
 | Mohamed AbdelAty | dr.mohamed.abdelaty85@gmail.com | 01280970548 |
-| Mostafa Ahmed | most1bo5a9@gmail.com | 01226892715 | 
 
  
 
