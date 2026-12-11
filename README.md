@@ -1,5 +1,7 @@
 # DEPI_Project
 Team C Project 
+<img width="1328" height="757" alt="image" src="https://github.com/user-attachments/assets/a61f7ef5-2222-4262-8a16-294184c65343" />
+
 
 [![شاهد الفيديو](https://img.youtube.com/vi/GsHkGf_F778/hqdefault.jpg)](https://www.youtube.com/watch?v=GsHkGf_F778&list=PLTUeTuhg8vOs&index=2)
 
