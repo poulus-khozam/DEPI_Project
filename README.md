@@ -1,6 +1,9 @@
 # DEPI_Project
 Team C Project 
 
+[![شاهد الفيديو](https://img.youtube.com/vi/GsHkGf_F778/hqdefault.jpg)](https://www.youtube.com/watch?v=GsHkGf_F778&list=PLTUeTuhg8vOs&index=2)
+
+
 
 # بوت الطوارئ العربي (Arabic RAG Bot)
 
@@ -16,9 +19,6 @@ Team C Project
 | Mohamed AbdelAty | dr.mohamed.abdelaty85@gmail.com | 01280970548 |
 
  
-[![شاهد الفيديو](https://img.youtube.com/vi/GsHkGf_F778/hqdefault.jpg)](https://www.youtube.com/watch?v=GsHkGf_F778&list=PLTUeTuhg8vOs&index=2)
-
-
 
 
 | البند | التفاصيل |
