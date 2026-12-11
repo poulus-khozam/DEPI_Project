@@ -16,8 +16,10 @@ Team C Project
 | Mohamed AbdelAty | dr.mohamed.abdelaty85@gmail.com | 01280970548 |
 
  
-Youtube
-https://youtube.com/playlist?list=PLTUeTuhg8vOs&si=o5aPIrSHpLfftEUM.
+[![عنوان الفيديو](https://img.youtube.com/vi/VIDEO_ID/0.jpg)]([https://www.youtube.com/watch?v=VIDEO_ID](https://youtube.com/playlist?list=PLTUeTuhg8vOs&si=o5aPIrSHpLfftEUM.
+))
+
+
 
 | البند | التفاصيل |
 |---|---|
